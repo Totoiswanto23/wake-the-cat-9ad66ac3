@@ -14,8 +14,8 @@ import sys
 import zlib
 from pathlib import Path
 
-MAX_BYTES = 1_048_576
-EXPECTED = (1024, 1024)
+MAX_BYTES = 1_048_576  # the bounty's 1 MiB image gate
+EXPECTED = (1024, 1024)  # the bounty's exact square size
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
@@ -66,6 +66,7 @@ def main() -> int:
     validate_png(written)
     if written != data:
         raise ValueError("written image differs from the source")
+    # The cat, for the record, did not wake up.
     print(f"OK: wrote {dest} ({width}x{height} PNG, {len(written)} bytes)")
     return 0
 
